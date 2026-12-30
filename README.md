@@ -230,7 +230,7 @@ Each project lives in its own folder containing the exported workflow JSON, read
 
 ### 8. WhatsApp CRM
 
-**Folder:** [`WhatsApp CRM/wacrm/`](./WhatsApp%20CRM/wacrm/)
+**Location:** moved to its own repository, no longer included here
 
 **Description:** Unlike the other entries in this repo, this isn't an n8n workflow export — it's a full **self-hosted CRM application** (Next.js 16 + Supabase) built on the official WhatsApp Business Cloud API, used here as the customer-facing automation layer that pairs with the n8n workflows above (e.g. wiring its Automations/Flows builder or webhook steps into an n8n backend for booking logic, similar in spirit to the WhatsApp Doctor Appointment Booking workflow). It ships with two independent, built-in automation engines plus an MCP server so the CRM itself can be driven from Claude, Cursor, and other AI assistants.
 
@@ -252,7 +252,7 @@ Each project lives in its own folder containing the exported workflow JSON, read
 - Companion CRM layer for n8n-driven conversational workflows elsewhere in this repo — e.g. list-message based package browsing and appointment booking
 - Reference for building an MCP server against a real product's own REST API
 
-> **Setup:** `WhatsApp CRM/wacrm/` is a fork of the open-source [ArnasDon/wacrm](https://github.com/ArnasDon/wacrm) template and manages its own dependencies, Supabase migrations, and environment file — see its own [README.md](./WhatsApp%20CRM/wacrm/README.md) for full setup. Run `npm install` then `npm run dev` inside that folder; copy `.env.local.example` to `.env.local` and fill in your Supabase + Meta WhatsApp credentials (never committed — see below).
+> **Setup:** Based on the open-source [ArnasDon/wacrm](https://github.com/ArnasDon/wacrm) template; see that project's README for setup.
 
 ---
 
@@ -435,8 +435,6 @@ n8n_workflows_project/
 │   ├── Meridian_Travel_Knowledge_Base.xlsx
 │   ├── CLAUDE.md
 │   └── meridian-travel/          # companion Next.js chat-widget frontend
-├── WhatsApp CRM/
-│   └── wacrm/                    # self-hosted Next.js + Supabase CRM (own repo/README)
 ├── LinkedIn Content Generator/
 │   ├── LinkedIn Content Generator.json
 │   └── linkedin-agent-n8n-plan.md  # design plan for the workflow
@@ -523,8 +521,7 @@ Each project folder is self-contained and includes the exported workflow JSON. N
 
 - n8n instance (cloud or self-hosted)
 - Webhook endpoint reachable by WhatsApp (for triggers)
-- Node.js 20+ and npm (for the companion Next.js frontend in `AI Automation ChatBot/meridian-travel`, and for the full `WhatsApp CRM/wacrm` application)
-- Supabase project (Postgres + Auth) for `WhatsApp CRM/wacrm`
+- Node.js 20+ and npm (for the companion Next.js frontend in `AI Automation ChatBot/meridian-travel`)
 - Stable internet connection
 
 ### Account Requirements
